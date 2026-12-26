@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "[ ! -f cabcaptain-slice2.zip ] || unzip -oq cabcaptain-slice2.zip || python3 -m zipfile -e cabcaptain-slice2.zip .",
+  "buildCommand": "R=$PWD; [ ! -d cabcaptain-core ] || cd cabcaptain-core; npm install && npm run build && { [ \"$PWD\" = \"$R\" ] || cp -r dist \"$R/\"; }",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}
